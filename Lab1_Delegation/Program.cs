@@ -200,6 +200,10 @@ public class ComputerDepartment
     public IReadOnlyList<Employee> Employees => _employees;
 
     public decimal TotalPayroll(DateOnly date) => _employees.Sum(e => e.CalculateSalary(date));
+
+    /// <summary>Середня нарахована зарплата по відділу.</summary>
+    public decimal AverageSalary(DateOnly date) =>
+        _employees.Count == 0 ? 0m : TotalPayroll(date) / _employees.Count;
 }
 
 // ───────────────────────── Клієнт ─────────────────────────
@@ -252,6 +256,7 @@ public static class Program
         foreach (var e in dept.Employees)
             Console.WriteLine($"  {e.Info.FullName,-30} {e.Position,-25} {SalaryRules.Money(e.CalculateSalary(today)),18}");
         Console.WriteLine($"  {"РАЗОМ по відділу:",-56} {SalaryRules.Money(dept.TotalPayroll(today)),18}");
+        Console.WriteLine($"  {"СЕРЕДНЯ зарплата:",-56} {SalaryRules.Money(dept.AverageSalary(today)),18}");
         Line();
 
         // Динамічна заміна делегата: програміста підвищено до головного інженера.
